@@ -19,10 +19,10 @@ Stockholm, Sweden · [LinkedIn](https://www.linkedin.com/in/mohomed-haffaz/)
 <sub>Updated automatically by a GitHub Action.</sub>
 
 <!-- releases:start -->
-- [**switchboard** `v1.1.0`](https://github.com/Haffaz/switchboard/releases/tag/v1.1.0) — Switchboard 1.1.0 <sub>· 28 Nov 2026</sub>
-- [**switchboard** `v1.0.1`](https://github.com/Haffaz/switchboard/releases/tag/v1.0.1) — Switchboard 1.0.1 <sub>· 25 Nov 2026</sub>
-- [**switchboard** `v1.0.0`](https://github.com/Haffaz/switchboard/releases/tag/v1.0.0) — Switchboard 1.0.0 <sub>· 25 Nov 2026</sub>
-- [**tuck** `v0.1.1`](https://github.com/Haffaz/tuck/releases/tag/v0.1.1) — Tuck 0.1.1 <sub>· 26 Oct 2026</sub>
+- [**switchboard** `v1.1.0`](https://github.com/Haffaz/switchboard/releases/tag/v1.1.0) <sub>· 28 Nov 2026</sub>
+- [**switchboard** `v1.0.1`](https://github.com/Haffaz/switchboard/releases/tag/v1.0.1) <sub>· 25 Nov 2026</sub>
+- [**switchboard** `v1.0.0`](https://github.com/Haffaz/switchboard/releases/tag/v1.0.0) <sub>· 25 Nov 2026</sub>
+- [**tuck** `v0.1.1`](https://github.com/Haffaz/tuck/releases/tag/v0.1.1) <sub>· 26 Oct 2026</sub>
 <!-- releases:end -->
 
 <!-- Remove these comment marks to add a line about what you're exploring next:
