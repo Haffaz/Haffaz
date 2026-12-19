@@ -245,6 +245,16 @@ def cards_block(cards):
     return "<p>\n" + "\n".join(links) + "\n</p>"
 
 
+def is_just_version(title, name, tag):
+    """True for titles like "v1.1.0", "1.1.0" or "Switchboard 1.1.0" that add nothing to the tag."""
+    norm = lambda s: re.sub(r"\s+", " ", s.strip().lower())
+    version = tag.lower().lstrip("v")
+    rest = norm(title)
+    if rest.startswith(name.lower()):
+        rest = rest[len(name):].strip()
+    return rest.lstrip("v") == version
+
+
 def releases_block(entries, limit):
     if not entries:
         return "_Nothing released yet. Releases on the projects above show up here automatically._"
@@ -255,7 +265,7 @@ def releases_block(entries, limit):
         d = datetime.strptime(rel["published_at"][:10], "%Y-%m-%d")
         date = f"{d.day} {d:%b %Y}"
         line = f'- [**{name}** `{tag}`]({rel["html_url"]})'
-        if title and title not in (tag, f"{name} {tag}"):
+        if title and not is_just_version(title, name, tag):
             line += f" — {title}"
         lines.append(f"{line} <sub>· {date}</sub>")
     return "\n".join(lines)
@@ -284,7 +294,8 @@ def main():
             "icon": project.get("icon"),
             "status": project.get("status", ""),
             "language": project.get("language") or (info or {}).get("language"),
-            "stars": (info or {}).get("stargazers_count"),
+            "stars": stars if (stars := (info or {}).get("stargazers_count")) is not None
+                     and stars >= config.get("min_stars_shown", 1) else None,
             "version": releases[0]["tag_name"] if releases else project.get("version"),
             "url": (info or {}).get("html_url") or f"https://github.com/{full_name(project, username)}",
         }
