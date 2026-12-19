@@ -1,0 +1,23 @@
+# Optional: copy this into switchboard/.github/workflows/ and tuck/.github/workflows/
+# so your profile refreshes the moment you publish a release, instead of within 6 hours.
+#
+# It needs a fine-grained personal access token with "Contents: read and write"
+# on your profile repo only, saved in each project repo as the secret PROFILE_TOKEN.
+
+name: Notify profile
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping profile repo
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          gh api "repos/$OWNER/$OWNER/dispatches" \
+            -f event_type=project-released

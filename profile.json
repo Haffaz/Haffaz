@@ -1,0 +1,28 @@
+{
+  "username": "Haffaz",
+  "accent": "#f0883e",
+  "projects": [
+    {
+      "repo": "switchboard",
+      "name": "switchboard",
+      "icon": "assets/icons/switchboard.png",
+      "platform": "macOS menu bar app",
+      "pitch": "Use all your Claude accounts at once on one Mac, from a menu bar app for Claude Desktop and Code.",
+      "hint": "$ brew install --cask haffaz/tap/switchboard",
+      "status": "active"
+    },
+    {
+      "repo": "tuck",
+      "name": "tuck",
+      "icon": "assets/icons/tuck.png",
+      "platform": "macOS app · Apple silicon",
+      "pitch": "Turns a messy folder of PDFs, scans and photos into tidy folders, using AI that runs on your Mac.",
+      "hint": "On device with Apple Intelligence. No account, no cloud.",
+      "status": "active"
+    }
+  ],
+  "releases": {
+    "limit": 5,
+    "include_prereleases": false
+  }
+}
